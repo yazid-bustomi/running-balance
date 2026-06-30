@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Inherit Journal Items List View untuk tambah kolom Running Balance -->
+    <record id="view_move_line_list_running_balance" model="ir.ui.view">
+        <field name="name">account.move.line.list.running.balance</field>
+        <field name="model">account.move.line</field>
+        <field name="inherit_id" ref="account.view_move_line_tree"/>
+        <field name="arch" type="xml">
+            <!-- Tambahkan kolom Running Balance setelah kolom Balance -->
+            <xpath expr="//field[@name='balance']" position="after">
+                <field
+                    name="running_balance"
+                    string="Running Balance"
+                    optional="show"
+                    decoration-danger="running_balance &lt; 0"
+                    decoration-success="running_balance &gt; 0"
+                    widget="monetary"
+                    options="{'currency_field': 'company_currency_id'}"
+                />
+            </xpath>
+        </field>
+    </record>
+</odoo>
